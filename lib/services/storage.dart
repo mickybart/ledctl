@@ -4,6 +4,7 @@
 
 import 'package:get/get.dart';
 import 'package:get_storage/get_storage.dart';
+import 'package:ledctl/models/servers.dart';
 
 class StorageService extends GetxService {
   static const container = 'ledctl';
@@ -32,5 +33,21 @@ class StorageService extends GetxService {
 
   Future<void> writeServerUrl(String server) async {
     await box.write('server', server);
+  }
+
+  List<Server> readServers() {
+    final serverMaps = box.read<List<dynamic>>('servers') ?? [];
+
+    return serverMaps
+        .map((map) => Server(name: map['name'], url: map['url']))
+        .toList();
+  }
+
+  void writeServers(List<Server> servers) {
+    final serverMaps = servers
+        .map((server) => {'name': server.name, 'url': server.url})
+        .toList();
+
+    box.write('servers', serverMaps);
   }
 }

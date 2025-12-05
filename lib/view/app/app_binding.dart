@@ -8,8 +8,8 @@ class AppBinding extends Bindings {
     final apiProvider = ApiProvider();
     final storage = Get.find<StorageService>();
 
-    apiProvider.uriServer = storage.readServerUrl();
-    //.initServer('192.168.0.142');
+    // apiProvider.uriServer = storage.readServerUrl();
+    apiProvider.servers(storage.readServers());
 
     Get.put(apiProvider);
   }

@@ -1,10 +1,12 @@
-import 'dart:collection';
-
 import 'package:flutter/material.dart';
 import 'package:http/http.dart' as http;
 import 'package:get/get.dart';
 
+import '../models/servers.dart';
+
 class ApiProvider extends GetxService {
+  final servers = RxList<Server>();
+
   final http.Client _http = http.Client();
   Uri? _uriServer;
 

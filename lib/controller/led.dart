@@ -5,6 +5,8 @@ import 'package:ledctl/services/language.dart';
 import 'package:ledctl/utils/colorext.dart';
 import 'package:ledctl/view/app/navigation.dart';
 
+import '../models/servers.dart';
+
 class LedController extends IApiController {
   final LanguageService _lang;
 
@@ -23,6 +25,9 @@ class LedController extends IApiController {
 
   String get language => _lang.language.value;
   Function(String? value) get onLanguageChange => _lang.onLanguageChange;
+
+  RxList<Server> get servers => apiProvider.servers;
+  final Rx<String?> serverSelected = Rx<String?>(null);
 
   void commitColor() {
     currentColor(nextColor);
@@ -124,5 +129,10 @@ class LedController extends IApiController {
     }
 
     this.speed(speed);
+  }
+
+  void onServerChange(String? url) {
+    serverSelected(url);
+    apiProvider.uriServer = url;
   }
 }
